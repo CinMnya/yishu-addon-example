@@ -1,0 +1,15 @@
+# Gradle
+.gradle/
+build/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 运行目录（gradle runClient / runServer 生成）
+run/
+
+# 系统
+.DS_Store
+Thumbs.db

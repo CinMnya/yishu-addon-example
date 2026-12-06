@@ -1,0 +1,64 @@
+/*
+ * 易枢示例附属模组 / Yishu Addon Example
+ *
+ * ⚠️ 26.x 关键差异（照抄 1.21.x 模板必崩）—— 与易枢本体同一套约定：
+ *   1. 官方 jar 自 26.1 起「不再混淆」→ 没有 mappings 行、没有 yarn。
+ *   2. Loom 插件 ID 换为 `net.fabricmc.fabric-loom`（未混淆线）。
+ *   3. 依赖配置从 `modImplementation` 换成普通 `implementation`。
+ *   4. Java 25；产物就是 `jar`，没有 `remapJar`。
+ */
+plugins {
+    // 只为把 Loom 实现 jar 拉上构建脚本类路径；未混淆那个 ID 在 maven 上没有 marker，不能直接声明
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+}
+
+apply plugin: 'net.fabricmc.fabric-loom'
+
+version = "${mod_version}+${minecraft_version}"
+group = maven_group
+base { archivesName = archives_base_name }
+
+repositories {
+    // 顺序关键：Central 最前
+    mavenCentral()
+    // 易枢本体发布在这里（`gradle publishToMavenLocal` 产出），必须先跑一次本体发布
+    mavenLocal()
+    maven {
+        name = 'FabricMirrorCN'
+        url = uri('https://repository.hanbings.io/proxy/')
+    }
+    maven {
+        name = 'Fabric'
+        url = uri('https://maven.fabricmc.net/')
+        content { includeGroupByRegex 'net\\.fabricmc.*' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    // 26.x：删掉 mappings 行；mod* 配置全部换成普通配置
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    // ★ 核心：依赖易枢本体的公共 API（com.chenchen.yishu.api 包）
+    //   版本号对齐本体的 gradle.properties；本体需先 `gradle publishToMavenLocal`
+    implementation "com.chenchen.yishu:yishu:1.1.0-beta.1+26.2"
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(25)
+    targetCompatibility = JavaVersion.toVersion(25)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'   // 源码含中文文案
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version,
+               'minecraft_dependency': minecraft_dependency,
+               'java_dependency': java_dependency
+    }
+}
