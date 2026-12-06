@@ -4,6 +4,7 @@ import com.chenchen.yishu.api.ShenShaAccumulator;
 import com.chenchen.yishu.api.ShenShaMark;
 import com.chenchen.yishu.api.YishuEvents;
 import com.chenchen.yishu.api.YishuRegistries;
+import com.example.yishuaddon.content.ExampleBlocks;
 import com.example.yishuaddon.content.ExampleSchool;
 import com.example.yishuaddon.content.ExampleShenSha;
 import net.fabricmc.api.ModInitializer;
@@ -51,7 +52,10 @@ public final class YishuAddonExample implements ModInitializer {
         // ---- 2. 注册自定义神煞 ----
         Registry.register(YishuRegistries.SHENSHA, id("hongluan"), ExampleShenSha.INSTANCE);
 
-        // ---- 3. 挂接事件钩子：神煞效果累加完后再补一笔 ----
+        // ---- 3. 注册自定义方块 + 物品（原版注册表 + 创造物品栏）----
+        ExampleBlocks.init();
+
+        // ---- 4. 挂接事件钩子：神煞效果累加完后再补一笔 ----
         //    语义：命中神煞数量越多，掉落越丰（跨神煞组合效果）
         YishuEvents.SHENSHA_CONTRIBUTE.register(YishuAddonExample::onShenShaContribute);
 
