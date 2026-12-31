@@ -44,7 +44,7 @@ public final class YishuAddonExample implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("[YishuAddonExample] 示例附属模组加载中……");
+        LOGGER.info("[YishuAddonExample] 易枢·问卦 加载中……");
 
         // ---- 1. 注册自定义门派 ----
         Registry.register(YishuRegistries.SCHOOL, id("jiao"), ExampleSchool.INSTANCE);

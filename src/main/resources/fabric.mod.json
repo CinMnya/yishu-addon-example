@@ -2,10 +2,11 @@
   "schemaVersion": 1,
   "id": "yishuaddon",
   "version": "${version}",
-  "name": "易枢示例附属模组",
-  "description": "演示如何基于易枢（Yishu）的公共 API 扩展内容：注册自定义术数门派「掷筊问卦」与神煞「红鸾星」，并挂接事件钩子。",
-  "authors": [ "示例" ],
+  "name": "易枢·问卦",
+  "description": "掷筊问卦、红鸾星，附聚灵玉与占卜铜钱。",
+  "authors": [ "辰辰" ],
   "license": "MIT",
+  "icon": "assets/yishuaddon/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [ "com.example.yishuaddon.YishuAddonExample" ]
