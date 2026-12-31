@@ -47,7 +47,7 @@ yishu-addon-example/
    gradle publishToMavenLocal
    ```
 
-   这会把 `com.chenchen.yishu:yishu:1.2.0-beta.1+26.2` 装进 `~/.m2/repository`。
+   这会把 `com.chenchen.yishu:yishu:1.2.0+26.2` 装进 `~/.m2/repository`。
 
 2. **版本号对齐**：本工程的 `gradle.properties` 里 `minecraft_version / loader_version /
    fabric_version / loom_version` 必须与易枢本体完全一致（MC 26.2 未混淆线 + Java 25），
