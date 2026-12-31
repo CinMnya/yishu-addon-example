@@ -41,7 +41,7 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     // ★ 核心：依赖易枢本体的公共 API（com.chenchen.yishu.api 包）
     //   版本号对齐本体的 gradle.properties；本体需先 `gradle publishToMavenLocal`
-    implementation "com.chenchen.yishu:yishu:1.1.0-beta.1+26.2"
+    implementation "com.chenchen.yishu:yishu:1.2.0-beta.1+26.2"
 }
 
 java {
